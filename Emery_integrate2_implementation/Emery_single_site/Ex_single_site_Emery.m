@@ -40,9 +40,9 @@ removeSEeta = true;   % after convergence: occupations/spectra without SEeta (ph
 
 %% Step 2: Impurity hamiltonian, initial hybridization and NRG parameters
 
-U  = 11.1;       % Cu interaction strength
-T  = 0.05;       % temperature
-mu = 10;         % fixed chemical potential
+U  = 14;       % Cu interaction strength
+T  = 1/25;       % temperature
+mu = 11.2;         % fixed chemical potential
 
 % Choice of starting hybridization (only used if Nrun == 0):
 %   'metallic' : non-interacting hybridization (Sigma = 0), evaluated at mu0
@@ -52,10 +52,10 @@ mu = 10;         % fixed chemical potential
 %                This is the starting guess of Vucicevic & Zitko, arXiv:2604.08085,
 %                Sec. III.B, step 1 (they report that Sigma_dd = 0 converges poorly).
 
-Lambda  = 4;     % discretization parameter
+Lambda  = 2;     % discretization parameter
 nz      = 2;     % number of z-shifts
 nrgdata = [getenv('SCRATCH_DIR'),'/'];   % path to save NRG data (HDD mode)
-Nkeep   = 5000;  % kept states at each step of iterative diagonalization
+Nkeep   = 1000;  % kept states at each step of iterative diagonalization
 NKEEP   = 3*Nkeep*ones(1,3);   % kept states for the first three chain sites
 Etrunc  = 10;    % truncation energy
 dz      = 1e-4/nz;   % finite-difference step of doZLD's differential Hamiltonian
